@@ -41,7 +41,7 @@
       <text x="15" y="19" text-anchor="middle" font-family="Arial, sans-serif" font-size="11"
             font-weight="700" fill="#F0A500" stroke="none">R</text>
     </g>
-    <g transform="translate(195 130) rotate(-7 15 15)">
+    <g transform="translate(245 60) rotate(-7 15 15)">
       <path d="M4 13c0-5 5-9 11-9s11 4 11 9z"/><path d="M4 16.5h22"/>
       <path d="M4 20c0 3 5 5 11 5s11-2 11-5z"/>
     </g>
