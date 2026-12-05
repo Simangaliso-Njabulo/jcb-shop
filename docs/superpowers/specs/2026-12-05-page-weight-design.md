@@ -1,4 +1,4 @@
-# JCB SHOP — page weight reduction (design)
+# JCB SHOP — page weight reduction and hero pattern (design)
 
 Date: 2026-12-05
 Status: approved by user, pending spec review
@@ -58,9 +58,37 @@ Extract, square-crop, resize, and lazy-load.
    `src="images/<name>.jpg"`, keeping the existing `alt` text, and add
    `loading="lazy"` and explicit `width="640" height="640"` so the browser
    reserves space and does not reflow.
-6. **Leave everything else alone.** Hero, cards, copy, colours, the SVG
-   drawings, the `onerror` fallback, the call and WhatsApp buttons, the
-   manifest-less footer.
+6. **Leave everything else alone.** Cards, copy, colours, the SVG drawings,
+   the `onerror` fallback, the call and WhatsApp buttons, the footer.
+
+## Hero pattern
+
+The hero's flat green gets a subtle tiled icon pattern so it reads as
+deliberate texture rather than an empty block.
+
+- **Asset:** `images/hero-pattern.svg` — 280x280 tile, 1,556 bytes.
+- **Icons:** cold drink bottle, bread, egg, airtime coin, shopping cart,
+  drink can — six line icons drawn from the shop's own stock list, each
+  slightly rotated so the tile does not look gridded.
+- **Opacity:** `0.07` on white strokes. White-on-`#0C2B24` is roughly 15:1
+  contrast; at 7% the headline stays effectively untouched and the pattern
+  reads as texture, not as content.
+- **CSS:** added as the top layer of the existing `.hero` background stack,
+  ahead of the radial gradient and the flat green. No new rule, no new file
+  request beyond the one SVG.
+
+```css
+.hero{
+  background:
+    url("images/hero-pattern.svg") repeat,
+    radial-gradient(60rem 30rem at 85% -10%, #1C5A4F 0%, transparent 60%),
+    var(--green);
+}
+```
+
+**Why this shape of solution:** static SVG, so there is no animation cost and
+`prefers-reduced-motion` needs no new guard. Same-origin, so no third-party
+origin is introduced. It costs 1.6 KB against the 973 KB being removed.
 
 ## Invariants
 
@@ -70,9 +98,12 @@ Extract, square-crop, resize, and lazy-load.
 - The existing `object-position` rules for `Kotas`, `Maize meal` and
   `Airtime and data` keep working — square sources make them less necessary
   but they are harmless.
-- No third-party origin is added. Photos stay same-origin in `images/`.
+- No third-party origin is added. Photos stay same-origin in `images/`, and
+  the hero pattern is a local SVG.
 - No HTML, copy, colour, or layout change beyond the `src`/`loading`/`width`/
-  `height` attributes.
+  `height` attributes and the `.hero` background stack.
+- The hero headline, lead, place line and buttons keep their current contrast;
+  the pattern never sits above them (it is a background layer).
 
 ## Expected result
 
@@ -82,6 +113,7 @@ Extract, square-crop, resize, and lazy-load.
 | First load (page + first row) | 990 KB | ~150 KB |
 | Repeat visit | 990 KB | ~20 KB (photos cached) |
 | Photo resolution | up to 900 px | 640 px square |
+| Hero pattern | absent | `images/hero-pattern.svg`, 1.6 KB |
 
 ## Verification
 
@@ -90,6 +122,9 @@ Extract, square-crop, resize, and lazy-load.
 - Page renders with all 15 photos showing and SVG drawings hidden.
 - Removing a photo file by hand still falls back to the SVG drawing.
 - `tel:` and WhatsApp links still work.
+- The hero shows the icon pattern; `images/hero-pattern.svg` returns HTTP 200.
+- Hero headline, lead and buttons remain readable against the pattern
+  (visual check at desktop and narrow width).
 - Compare file sizes before and after; record actual numbers.
 - Check a narrow viewport for reflow (explicit width/height should prevent it).
 
