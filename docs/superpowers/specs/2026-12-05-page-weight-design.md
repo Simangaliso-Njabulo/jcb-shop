@@ -66,16 +66,18 @@ Extract, square-crop, resize, and lazy-load.
 The hero's flat green gets a subtle tiled icon pattern so it reads as
 deliberate texture rather than an empty block.
 
-- **Asset:** `images/hero-pattern.svg` — 280x280 tile, 1,556 bytes.
-- **Icons:** cold drink bottle, bread, egg, airtime coin, shopping cart,
-  drink can — six line icons drawn from the shop's own stock list, each
-  slightly rotated so the tile does not look gridded.
-- **Opacity:** `0.07` on white strokes. White-on-`#0C2B24` is roughly 15:1
-  contrast; at 7% the headline stays effectively untouched and the pattern
-  reads as texture, not as content.
+- **Asset:** `images/hero-pattern.svg` — 300x300 tile, 2,197 bytes.
+- **Icons:** nine line icons from the shop's own stock list — bottle, bread,
+  egg, cart, can, kota, candle, plus two amber accents (airtime coin, kota).
+  Each is slightly rotated so the tile does not look gridded.
+- **Colour:** white strokes at `0.12`; two accents in the brand amber
+  `#F0A500` at `0.32`, used sparingly so they read as punctuation rather than
+  decoration.
+- **Contrast:** white-on-`#0C2B24` is roughly 15:1. At 12% the headline stays
+  effectively untouched, and the amber accents match the existing amber of
+  "Extension 4, Rooikopen" and the call button, so the palette does not drift.
 - **CSS:** added as the top layer of the existing `.hero` background stack,
-  ahead of the radial gradient and the flat green. No new rule, no new file
-  request beyond the one SVG.
+  ahead of the radial gradient and the flat green. No new rule.
 
 ```css
 .hero{
@@ -88,7 +90,12 @@ deliberate texture rather than an empty block.
 
 **Why this shape of solution:** static SVG, so there is no animation cost and
 `prefers-reduced-motion` needs no new guard. Same-origin, so no third-party
-origin is introduced. It costs 1.6 KB against the 973 KB being removed.
+origin is introduced. It costs 2.2 KB against the 973 KB being removed.
+
+Three variants were compared side by side in the browser (6 icons at 7% with
+no colour; 9 icons at 12% with 2 amber accents; 15 icons at varied sizes with
+3 amber accents). The middle option was chosen: the boldest made the
+background compete with the headline, the subtlest barely registered.
 
 ## Invariants
 
@@ -113,7 +120,7 @@ origin is introduced. It costs 1.6 KB against the 973 KB being removed.
 | First load (page + first row) | 990 KB | ~150 KB |
 | Repeat visit | 990 KB | ~20 KB (photos cached) |
 | Photo resolution | up to 900 px | 640 px square |
-| Hero pattern | absent | `images/hero-pattern.svg`, 1.6 KB |
+| Hero pattern | absent | `images/hero-pattern.svg`, 2.2 KB |
 
 ## Verification
 

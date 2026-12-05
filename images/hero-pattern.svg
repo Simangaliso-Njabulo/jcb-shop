@@ -1,44 +1,50 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="280" height="280" viewBox="0 0 280 280">
-  <g fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.07">
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
 
-    <!-- cold drink bottle -->
-    <g transform="translate(30 45) rotate(-8 15 15)">
-      <path d="M12 4h6v4l3 5v12a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V13l3-5z"/>
-      <path d="M9 17h12"/>
+  <g fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="0.12">
+    <!-- bottle -->
+    <g transform="translate(25 30) rotate(-9 15 15)">
+      <path d="M12 4h6v4l3 5v12a2 2 0 0 1-2 2H11a2 2 0 0 1-2-2V13l3-5z"/><path d="M9 17h12"/>
     </g>
-
     <!-- bread -->
-    <g transform="translate(170 35) rotate(6 15 15)">
+    <g transform="translate(160 25) rotate(7 15 15)">
       <path d="M6 17c0-6 4.5-10 9-10s9 4 9 10v5a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/>
       <path d="M12 11l-2 4M17 11l-2 4M22 11l-2 4"/>
     </g>
-
     <!-- egg -->
-    <g transform="translate(105 130) rotate(-4 15 15)">
+    <g transform="translate(95 120) rotate(-5 15 15)">
       <path d="M15 5c5 0 9 7 9 13a9 9 0 0 1-18 0c0-6 4-13 9-13z"/>
     </g>
-
-    <!-- airtime coin -->
-    <g transform="translate(215 145) rotate(10 15 15)">
-      <circle cx="15" cy="15" r="10"/>
-      <circle cx="15" cy="15" r="6"/>
-      <text x="15" y="19" text-anchor="middle" font-family="Arial, sans-serif" font-size="11"
-            font-weight="700" fill="#ffffff" stroke="none">R</text>
+    <!-- cart -->
+    <g transform="translate(215 130) rotate(-8 15 15)">
+      <path d="M4 7h4l3 11h11l3-8H10"/><circle cx="13" cy="23" r="2.2"/><circle cx="21" cy="23" r="2.2"/>
     </g>
-
-    <!-- shopping cart -->
-    <g transform="translate(45 195) rotate(-6 15 15)">
-      <path d="M4 7h4l3 11h11l3-8H10"/>
-      <circle cx="13" cy="23" r="2.2"/>
-      <circle cx="21" cy="23" r="2.2"/>
-    </g>
-
-    <!-- drink can -->
-    <g transform="translate(165 215) rotate(8 15 15)">
+    <!-- can -->
+    <g transform="translate(35 215) rotate(8 15 15)">
       <path d="M10 6h10v19a2.5 2.5 0 0 1-2.5 2.5h-5A2.5 2.5 0 0 1 10 25z"/>
-      <path d="M10 6a5 2.5 0 0 1 10 0"/>
-      <path d="M10 13h10"/>
+      <path d="M10 6a5 2.5 0 0 1 10 0"/><path d="M10 13h10"/>
     </g>
-
+    <!-- kota -->
+    <g transform="translate(160 215) rotate(-6 15 15)">
+      <path d="M4 13c0-5 5-9 11-9s11 4 11 9z"/><path d="M4 16.5h22"/>
+      <path d="M4 20c0 3 5 5 11 5s11-2 11-5z"/>
+    </g>
+    <!-- candle -->
+    <g transform="translate(245 235) rotate(6 15 15)">
+      <path d="M12 13h6v13h-6z"/><path d="M15 4c2.2 3 3.2 4.4 3.2 6.2a3.2 3.2 0 0 1-6.4 0C11.8 8.4 12.8 7 15 4z"/>
+    </g>
   </g>
+
+  <!-- two amber accents -->
+  <g fill="none" stroke="#F0A500" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.32">
+    <g transform="translate(95 35) rotate(12 15 15)">
+      <circle cx="15" cy="15" r="10"/><circle cx="15" cy="15" r="6"/>
+      <text x="15" y="19" text-anchor="middle" font-family="Arial, sans-serif" font-size="11"
+            font-weight="700" fill="#F0A500" stroke="none">R</text>
+    </g>
+    <g transform="translate(195 130) rotate(-7 15 15)">
+      <path d="M4 13c0-5 5-9 11-9s11 4 11 9z"/><path d="M4 16.5h22"/>
+      <path d="M4 20c0 3 5 5 11 5s11-2 11-5z"/>
+    </g>
+  </g>
+
 </svg>
